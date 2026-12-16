@@ -1,5 +1,5 @@
 /* Retro 95 site. Compact modern layout (floating nav, tight sections, big pixel type, smooth scroll) built from Win95 parts:
-   16 VGA colours only, bevels, title bars, pixel lettering, plus a subtle static film grain. */
+   16 VGA colours only, bevels, title bars, pixel lettering, plus a subtle animated film grain. */
 :root {
   --blk: #000; --red: #800000; --grn: #008000; --ol: #808000; --navy: #000080; --mag: #800080; --teal: #008080; --sil: #c0c0c0;
   --gry: #808080; --bred: #f00; --lime: #0f0; --yel: #ff0; --blue: #00f; --pink: #f0f; --cy: #0ff; --wht: #fff;
@@ -9,8 +9,12 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--navy); }
 body { margin: 0; color: var(--wht); font: 16px/1.55 "Segoe UI", system-ui, Roboto, Arial, sans-serif; background: var(--navy); overflow-x: hidden; }
-/* subtle grain over everything: static, vector (an SVG noise filter), never blocks clicks */
-body::after { content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none; background: var(--grain) 0 0/220px 220px; opacity: .12; }
+/* subtle film grain over everything: an SVG noise tile that jumps to a new spot about 12 times a second (stepped, no tweening), never blocks clicks */
+body::after { content: ''; position: fixed; inset: -50%; z-index: 90; pointer-events: none; background: var(--grain) 0 0/220px 220px; opacity: .12; animation: grain .67s steps(1) infinite; }
+@keyframes grain {
+  0% { transform: translate(0, 0); } 12% { transform: translate(-9%, -14%); } 25% { transform: translate(7%, 11%); } 37% { transform: translate(-16%, 6%); }
+  50% { transform: translate(13%, -8%); } 62% { transform: translate(-5%, 17%); } 75% { transform: translate(15%, 13%); } 87% { transform: translate(-12%, -17%); }
+}
 img, svg { max-width: 100%; }
 a { color: var(--cy); }
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px dotted var(--yel); outline-offset: 3px; }
@@ -157,4 +161,4 @@ details p { margin: 8px 0 0; color: #202040; font-size: 14.5px; line-height: 1.5
 .paper .note p { margin: 4px 0; }
 @media (max-width: 860px) { .doc .wrap { grid-template-columns: 1fr; } .toc { position: static; } .toc ol { display: flex; flex-wrap: wrap; } }
 
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
