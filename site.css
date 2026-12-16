@@ -10,7 +10,7 @@
 html { -webkit-text-size-adjust: 100%; background: var(--navy); }
 body { margin: 0; color: var(--wht); font: 16px/1.55 "Segoe UI", system-ui, Roboto, Arial, sans-serif; background: var(--navy); overflow-x: hidden; }
 /* subtle grain over everything: static, vector (an SVG noise filter), never blocks clicks */
-body::after { content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none; background: var(--grain) 0 0/220px 220px; opacity: .18; }
+body::after { content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none; background: var(--grain) 0 0/220px 220px; opacity: .12; }
 img, svg { max-width: 100%; }
 a { color: var(--cy); }
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px dotted var(--yel); outline-offset: 3px; }
@@ -43,14 +43,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 @media (max-width: 760px) { .nav ul li:not(.keep) { display: none; } }
 @media (max-width: 420px) { .logo .word { display: none; } }
 
-/* halftone gradients: a dot grid thresholded against a linear gradient (contrast trick), tinted and lightened over the base colour.
-   --hb base colour, --hc dot colour, --hd direction the dots grow towards, --hs dot pitch */
-.ht-on { isolation: isolate; background: var(--hb, var(--navy)); }
-.ht-on > .wrap { position: relative; z-index: 1; }
-.ht { position: absolute; inset: 0; z-index: 0; pointer-events: none; isolation: isolate; mix-blend-mode: lighten; overflow: hidden; }
-.ht::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle closest-side, #7f7f7f, #000) 0 0 / var(--hs, 7px) var(--hs, 7px), linear-gradient(var(--hd, to bottom), #000 0%, #a8a8a8 100%); background-blend-mode: screen; filter: contrast(60); }
-.ht::after { content: ''; position: absolute; inset: 0; background: var(--hc, var(--teal)); mix-blend-mode: multiply; }
-
 /* layout */
 section { position: relative; }
 .wrap { width: min(1040px, calc(100% - 28px)); margin: 0 auto; }
@@ -62,7 +54,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .sec-head .pt, .colour h2 .pt { --h: clamp(26px, 3.6vw, 42px); color: var(--wht); filter: drop-shadow(3px 3px 0 #000); }
 
 /* hero */
-.hero { padding: 84px 0 34px; overflow: hidden; }
+.hero { padding: 84px 0 34px; background: linear-gradient(var(--navy) 0%, #003a8a 60%, var(--teal) 100%); overflow: hidden; }
 .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center; }
 .hero h1 .pt { --h: clamp(30px, 4.3vw, 52px); color: var(--wht); filter: drop-shadow(3px 3px 0 #000); }
 .hero h1 .ln { display: flex; flex-wrap: wrap; gap: 0 .5em; align-items: center; margin-top: 8px; }
@@ -97,7 +89,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 @media (max-width: 560px) { .feats { grid-template-columns: 1fr; } }
 
 /* colour demo */
-.colour { --hd: to top; }
+.colour { background: linear-gradient(var(--teal), var(--navy)); }
 .colour .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center; }
 .demo { position: relative; display: grid; place-items: center; width: 100%; max-width: 250px; aspect-ratio: 1; justify-self: center; padding-bottom: 26px; }
 .demo .tile { --px: 78%; }
@@ -109,7 +101,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 @media (max-width: 700px) { .colour .wrap { grid-template-columns: 1fr; } .demo { order: -1; } }
 
 /* gallery */
-.gal { --hd: to bottom; }
+.gal { background: linear-gradient(var(--navy), var(--teal)); }
 .search { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
 .search input { flex: 1 1 240px; max-width: 400px; padding: 9px 12px; font: inherit; background: var(--wht); color: var(--blk); border: 2px solid; border-color: var(--gry) var(--wht) var(--wht) var(--gry); }
 .search output { color: #dde; font-size: 13px; }
@@ -138,7 +130,7 @@ details p { margin: 8px 0 0; color: #202040; font-size: 14.5px; line-height: 1.5
 .foot p { color: var(--sil); font-size: 12.5px; max-width: 72ch; margin: 6px auto; }
 
 /* document pages (privacy, legal) */
-.doc-hero { padding: 72px 0 18px; }
+.doc-hero { padding: 72px 0 18px; background: linear-gradient(var(--navy), #003a8a 70%, var(--teal)); }
 .doc-hero .pt { --h: clamp(30px, 4.6vw, 52px); color: var(--wht); filter: drop-shadow(3px 3px 0 #000); }
 .doc-hero .eyebrow { margin-bottom: 14px; }
 .doc-hero p { color: #dde; margin: 10px 0 0; font-size: 15.5px; }
