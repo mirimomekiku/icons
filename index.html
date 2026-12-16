@@ -2,19 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retro 95: pixel icons for every app</title>
-<meta name="description" content="A pixel icon pack in the style of a 90s desktop: 5,000+ app icons at 32x32 in the 16 VGA colours, any box colour, pure vector.">
+<title>Retro 95: pixel icon pack for Android, 5,200+ app icons</title>
+<meta name="description" content="Retro 95 is a pixel icon pack: 5,200+ apps redrawn at 32×32 in the 16 VGA colours, with any box colour. Windows 95 style, coming soon to Google Play.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="mirimomekiku">
 <link rel="canonical" href="https://icons.mirimomekiku.space/">
+<link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#000080">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Retro 95"><meta property="og:title" content="Retro 95: pixel icons for every app"><meta property="og:description" content="A pixel icon pack in the style of a 90s desktop: 5,000+ app icons at 32x32 in the 16 VGA colours, any box colour, pure vector."><meta property="og:url" content="https://icons.mirimomekiku.space/">
-<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Retro 95"><meta property="og:locale" content="en_US"><meta property="og:title" content="Retro 95: pixel icon pack for Android, 5,200+ app icons"><meta property="og:description" content="Retro 95 is a pixel icon pack: 5,200+ apps redrawn at 32×32 in the 16 VGA colours, with any box colour. Windows 95 style, coming soon to Google Play."><meta property="og:url" content="https://icons.mirimomekiku.space/">
+<meta property="og:image" content="https://icons.mirimomekiku.space/og-image.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Retro 95: a Windows 95 window over a wall of pixel app icons">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://icons.mirimomekiku.space/og-image.png"><meta name="twitter:image:alt" content="Retro 95: a Windows 95 window over a wall of pixel app icons">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://icons.mirimomekiku.space/#author","name":"mirimomekiku","url":"https://github.com/mirimomekiku"},{"@type":"WebSite","@id":"https://icons.mirimomekiku.space/#website","url":"https://icons.mirimomekiku.space/","name":"Retro 95","description":"Retro 95 is a pixel icon pack: 5,200+ apps redrawn at 32×32 in the 16 VGA colours, with any box colour. Windows 95 style, coming soon to Google Play.","inLanguage":"en","publisher":{"@id":"https://icons.mirimomekiku.space/#author"}},{"@type":"WebPage","@id":"https://icons.mirimomekiku.space/#webpage","url":"https://icons.mirimomekiku.space/","name":"Retro 95: pixel icon pack for Android, 5,200+ app icons","description":"Retro 95 is a pixel icon pack: 5,200+ apps redrawn at 32×32 in the 16 VGA colours, with any box colour. Windows 95 style, coming soon to Google Play.","isPartOf":{"@id":"https://icons.mirimomekiku.space/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://icons.mirimomekiku.space/og-image.png","width":1200,"height":630}},{"@type":"FAQPage","@id":"https://icons.mirimomekiku.space/#faq","mainEntity":[{"@type":"Question","name":"What is Retro 95?","acceptedAnswer":{"@type":"Answer","text":"An icon pack that redraws popular apps as 32 × 32 pixel icons in the 16 VGA colours, in the style of a 90s desktop."}},{"@type":"Question","name":"Can I change the box colour?","acceptedAnswer":{"@type":"Answer","text":"Yes. The box is a separate layer from the artwork, so any colour works."}},{"@type":"Question","name":"How are the icons made?","acceptedAnswer":{"@type":"Answer","text":"Each icon is a small text pixel map, drawn with AI assistance, checked against the palette and size rules, then built into vector art by scripts."}},{"@type":"Question","name":"Which formats are there?","acceptedAnswer":{"@type":"Answer","text":"SVG and Android VectorDrawable: adaptive icons with a monochrome layer, legacy and Play Store sizes, plus iOS light, dark and tinted variants."}},{"@type":"Question","name":"Is it affiliated with these apps?","acceptedAnswer":{"@type":"Answer","text":"No. App names and logos belong to their owners. Retro 95 is an independent project."}},{"@type":"Question","name":"What about my data?","acceptedAnswer":{"@type":"Answer","text":"No accounts, no ads, no analytics. Your content stays on your device."}}]}]}</script>
 <link rel="stylesheet" href="vendor/dotgothic16.css">
 <style>
 :root{--box:#008080;--face:#c0c0c0;--ink:#fff;--mut:#dfe4ff;--navy:#000080;--mid:#003a8a;--teal:#008080;--blue:#1084d0;--hot:#ffff00;--font:'DotGothic16','MS Gothic',monospace}
 html{font-synthesis:none;-webkit-font-smoothing:none;scrollbar-gutter:stable}
 html:has(dialog[open]){overflow:hidden}
 [hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 *{box-sizing:border-box}
 
 /* cursors: pixel art, built in the script below */
@@ -208,7 +216,7 @@ footer p{color:var(--mut);font-size:14px;max-width:640px;margin:0 auto 10px}
   <div class="find win" id="find">
     <header class="tbar" id="findbar"><i id="fi"></i><b>Find: All Apps</b><button class="wb" id="shade" aria-label="Roll up window">_</button><button class="wb" id="close" aria-label="Close window">✕</button></header>
     <div id="findbody" style="overflow:hidden"><div class="inner">
-      <h1 id="h1"></h1>
+      <h1 id="h1"><span class="sr">Retro 95 pixel icon pack for Android. Find your app. In 1995.</span></h1>
       <p>Every icon redrawn at 32 × 32 in the 16 VGA colours. Search yours, pick a box colour, see it pixel by pixel.</p>
       <form class="search" id="form"><input class="sunk" id="q" autocomplete="off" aria-label="Search icons" placeholder="Search your apps…"><button class="btn def hot">Find Now</button></form>
       <div class="try" id="try"></div>
@@ -232,14 +240,14 @@ footer p{color:var(--mut);font-size:14px;max-width:640px;margin:0 auto 10px}
 <footer id="foot">
   <div class="off" id="off"></div>
   <div class="wm" data-wm></div>
-  <p id="disc"></p>
+  <p id="disc">Retro 95 is an independent project. App names and logos belong to their owners; it is not affiliated with or endorsed by any app maker or operating system vendor.</p>
   <p><a href="privacy-policy.html">Privacy policy</a> · <a href="legal.html">Legal</a> · <a href="https://github.com/mirimomekiku">mirimomekiku</a></p>
   <p>© 2026 mirimomekiku. Pixel lettering: DotGothic16 (SIL OFL 1.1).</p>
 </footer>
 
 <aside class="helpwin win" id="helpwin" role="dialog" aria-label="Retro 95 Help" hidden>
   <header class="tbar" id="helpbar"><i data-i="notes"></i><b>Retro 95 Help</b><button class="wb" id="helpclose" aria-label="Close help">✕</button></header>
-  <div class="sunk" id="faq"></div>
+  <div class="sunk" id="faq"><div class="q"><button aria-expanded="false" aria-controls="a0"><span>+</span>What is Retro 95?</button><div class="a" id="a0"><p>An icon pack that redraws popular apps as 32 × 32 pixel icons in the 16 VGA colours, in the style of a 90s desktop.</p></div></div><div class="q"><button aria-expanded="false" aria-controls="a1"><span>+</span>Can I change the box colour?</button><div class="a" id="a1"><p>Yes. The box is a separate layer from the artwork, so any colour works.</p></div></div><div class="q"><button aria-expanded="false" aria-controls="a2"><span>+</span>How are the icons made?</button><div class="a" id="a2"><p>Each icon is a small text pixel map, drawn with AI assistance, checked against the palette and size rules, then built into vector art by scripts.</p></div></div><div class="q"><button aria-expanded="false" aria-controls="a3"><span>+</span>Which formats are there?</button><div class="a" id="a3"><p>SVG and Android VectorDrawable: adaptive icons with a monochrome layer, legacy and Play Store sizes, plus iOS light, dark and tinted variants.</p></div></div><div class="q"><button aria-expanded="false" aria-controls="a4"><span>+</span>Is it affiliated with these apps?</button><div class="a" id="a4"><p>No. App names and logos belong to their owners. Retro 95 is an independent project.</p></div></div><div class="q"><button aria-expanded="false" aria-controls="a5"><span>+</span>What about my data?</button><div class="a" id="a5"><p>No accounts, no ads, no analytics. Your content stays on your device.</p></div></div></div>
 </aside>
 
 <dialog id="lib" aria-label="Icon library"><div class="win" id="libwin" tabindex="-1" autofocus>
@@ -292,9 +300,9 @@ Object.entries(CURSORS).forEach(([name,{hot,map}])=>{
 });
 $('#fi').innerHTML=R.icon('files'); $('#si').innerHTML=R.icon('files');
 $$('[data-i]').forEach(e=>e.innerHTML=R.icon(e.dataset.i));
-$('#h1').innerHTML=R.px('Find your app.')+R.px('In 1995.','y');
+$('#h1').insertAdjacentHTML('beforeend',R.px('Find your app.')+R.px('In 1995.','y'));
+$$('#h1 .px').forEach(e=>e.setAttribute('aria-hidden','true'));
 $('#off').innerHTML=R.px("It's now safe to turn off")+R.px('your computer.');
-$('#disc').textContent=R.DISCLAIMER;
 $('#vga').innerHTML=['#000000','#808080','#800000','#ff0000','#808000','#ffff00','#008000','#00ff00','#008080','#00ffff','#000080','#0000ff','#800080','#ff00ff','#c0c0c0','#ffffff'].map(c=>`<i style="background:${c}"></i>`).join('');
 $('#try').innerHTML=['spotify','bank','game','camera','music'].map(t=>`<button type="button" class="btn" data-q="${t}">${t}</button>`).join('');
 
@@ -460,7 +468,6 @@ $('#libclose').onclick=()=>lib.close();
 [dlg,lib].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));
 
 /* ---------- help ---------- */
-$('#faq').innerHTML=R.FAQ.map(([a,b],k)=>`<div class="q"><button aria-expanded="false" aria-controls="a${k}"><span>+</span>${a}</button><div class="a" id="a${k}"><p>${b}</p></div></div>`).join('');
 $('#faq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';
   b.setAttribute('aria-expanded',open);b.firstChild.textContent=open?'−':'+';
   gsap.to(b.nextElementSibling,{height:open?'auto':0,duration:calm?0:.4,ease:'power3.inOut'});};
