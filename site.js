@@ -65,7 +65,7 @@
   const toTarget = (hash, smoother) => {
     const el = hash && $(hash);
     if (!el) return false;
-    if (smoother) smoother.scrollTo(el, true, 'top 96px');
+    if (smoother) smoother.scrollTo(el, true, 'top 70px');
     else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     history.replaceState(null, '', hash);
     return true;
@@ -107,7 +107,7 @@
   // marquee rows
   $$('.marq .row').forEach((row, i) => {
     row.append(...row.cloneNode(true).children);
-    gsap.fromTo(row, { x: i % 2 ? '-50%' : '0%' }, { x: i % 2 ? '0%' : '-50%', duration: 46, ease: 'none', repeat: -1 });
+    gsap.fromTo(row, { x: i % 2 ? '-50%' : '0%' }, { x: i % 2 ? '0%' : '-50%', duration: 70, ease: 'none', repeat: -1 });
   });
 
   // section titles draw in by clipping, in steps
@@ -137,21 +137,14 @@
     gsap.from('.demo .tile', { scale: 0.4, opacity: 0, duration: 0.6, ease: steps(6), scrollTrigger: { trigger: '.demo', start: 'top 80%', once: true } });
   }
 
-  // apps: pinned horizontal scroller on wide screens
   const mm = gsap.matchMedia();
-  mm.add('(min-width: 900px)', () => {
-    const track = $('.track');
-    if (!track) return;
-    const dist = () => Math.max(0, track.scrollWidth - innerWidth + 32);
-    gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.apps', start: 'top top', end: () => `+=${dist()}`, pin: '.apps .pin', scrub: 0.6, invalidateOnRefresh: true } });
-  });
 
   // deep links such as index.html#icons
-  if (location.hash && $(location.hash)) addEventListener('load', () => setTimeout(() => smoother.scrollTo($(location.hash), false, 'top 96px'), 50));
+  if (location.hash && $(location.hash)) addEventListener('load', () => setTimeout(() => smoother.scrollTo($(location.hash), false, 'top 70px'), 50));
 
   // document pages: the table of contents stays pinned (position: sticky does not work inside ScrollSmoother)
   mm.add('(min-width: 861px)', () => {
-    if ($('.toc') && $('.doc .wrap > article')) ScrollTrigger.create({ trigger: '.toc', start: 'top 96px', endTrigger: '.doc .wrap > article', end: 'bottom bottom', pin: true, pinSpacing: false });
+    if ($('.toc') && $('.doc .wrap > article')) ScrollTrigger.create({ trigger: '.toc', start: 'top 70px', endTrigger: '.doc .wrap > article', end: 'bottom bottom', pin: true, pinSpacing: false });
   });
 
   // document pages: table of contents follows the reading position
