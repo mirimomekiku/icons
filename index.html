@@ -348,7 +348,7 @@ function paintAll(intro){
   const queue=[...rows].sort((a,b)=>Math.abs(rows.indexOf(a)-ROWS/2)-Math.abs(rows.indexOf(b)-ROWS/2));
   let n=0;
   (function next(){
-    queue.splice(0,2).forEach(row=>{paint(row);if(intro&&!calm)gsap.from(row.cv,{opacity:0,x:n++%2?90:-90,duration:.6,ease:'power3.out',clearProps:'all'});});
+    queue.splice(0,2).forEach(row=>{paint(row);if(intro&&!calm)gsap.from(row.cv,{opacity:0,x:n++%2?90:-90,duration:.6,ease:'power3.out',clearProps:'opacity,transform'});});
     if(queue.length)requestAnimationFrame(next);
   })();
 }

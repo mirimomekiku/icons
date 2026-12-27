@@ -1,4 +1,9 @@
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* data saver, very little memory or two cores: still icons and no grain; otherwise motion stops once the header art is scrolled away */
+const root=document.documentElement;
+root.classList.toggle('lite',/[?&]lite\b/.test(location.search)||navigator.connection?.saveData===true||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2);
+if(window.IntersectionObserver)new IntersectionObserver(([e])=>root.classList.toggle('away',!e.isIntersecting)).observe(document.getElementById('strip'));
+
 /* ordered-dither bands, the same 4x4 Bayer matrix the brand banners use */
 const BAYER=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
 $$('[data-dither]').forEach(el=>{const [a,b]=el.dataset.dither.split(',');const c=document.createElement('canvas');c.width=4;c.height=24;const g=c.getContext('2d');
@@ -53,7 +58,7 @@ Object.entries(CURSORS).forEach(([name,{hot,map}])=>{
 const toc = document.querySelector('.toc'), links = $$('.toc a'), heads = $$('.paper h2'), doc = document.getElementById('doc');
 const narrow = matchMedia('(max-width: 860px)');
 const fold = () => (toc.open = !narrow.matches);
-fold(); narrow.addEventListener('change', fold);
+fold(); narrow.addEventListener?.('change', fold);
 toc.addEventListener('click', (e) => { if (narrow.matches && e.target.closest('a')) toc.open = false; else if (!narrow.matches && e.target.closest('summary')) e.preventDefault(); });
 let queued = false;
 function follow() {
