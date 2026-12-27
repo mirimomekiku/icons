@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://icons.mirimomekiku.space/#author","name":"mirimomekiku","url":"https://github.com/mirimomekiku"},{"@type":"WebSite","@id":"https://icons.mirimomekiku.space/#website","url":"https://icons.mirimomekiku.space/","name":"Retro 95","description":"Retro 95 is a pixel icon pack: 7,400+ apps redrawn at 32×32 in the 16 VGA colours, with any box colour. Windows 95 style, coming soon to Google Play.","inLanguage":"en","publisher":{"@id":"https://icons.mirimomekiku.space/#author"}},{"@type":"WebPage","@id":"https://icons.mirimomekiku.space/#webpage","url":"https://icons.mirimomekiku.space/","name":"Retro 95: pixel icon pack for Android, 7,400+ app icons","description":"Retro 95 is a pixel icon pack: 7,400+ apps redrawn at 32×32 in the 16 VGA colours, with any box colour. Windows 95 style, coming soon to Google Play.","isPartOf":{"@id":"https://icons.mirimomekiku.space/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://icons.mirimomekiku.space/og-image.png","width":1200,"height":630}},{"@type":"FAQPage","@id":"https://icons.mirimomekiku.space/#faq","mainEntity":[{"@type":"Question","name":"What is Retro 95?","acceptedAnswer":{"@type":"Answer","text":"An icon pack that redraws popular apps as 32 × 32 pixel icons in the 16 VGA colours, in the style of a 90s desktop."}},{"@type":"Question","name":"Can I change the box colour?","acceptedAnswer":{"@type":"Answer","text":"Yes. The box is a separate layer from the artwork, so any colour works."}},{"@type":"Question","name":"How are the icons made?","acceptedAnswer":{"@type":"Answer","text":"Each icon is a small text pixel map, drawn with AI assistance, checked against the palette and size rules, then built into vector art by scripts."}},{"@type":"Question","name":"Which formats are there?","acceptedAnswer":{"@type":"Answer","text":"SVG and Android VectorDrawable: adaptive icons with a monochrome layer, legacy and Play Store sizes, plus iOS light, dark and tinted variants."}},{"@type":"Question","name":"Is it affiliated with these apps?","acceptedAnswer":{"@type":"Answer","text":"No. App names and logos belong to their owners. Retro 95 is an independent project."}},{"@type":"Question","name":"What about my data?","acceptedAnswer":{"@type":"Answer","text":"No accounts, no ads, no analytics. Your content stays on your device."}}]}]}</script>
 <link rel="stylesheet" href="vendor/dotgothic16.css">
 <style>
-:root{--box:#008080;--face:#c0c0c0;--ink:#fff;--mut:#dfe4ff;--navy:#000080;--mid:#003a8a;--teal:#008080;--blue:#1084d0;--hot:#ffff00;--font:'DotGothic16','MS Gothic',monospace}
+:root{--box:#008080;--face:#c0c0c0;--ink:#fff;--mut:#dfe4ff;--navy:#000080;--mid:#003a8a;--teal:#008080;--blue:#1084d0;--hot:#ffff00;--font:'DotGothic16','MS Gothic',monospace;--ui:1}
 html{font-synthesis:none;-webkit-font-smoothing:none;scrollbar-gutter:stable}
 html:has(dialog[open]){overflow:hidden}
 [hidden]{display:none!important}
@@ -50,9 +50,12 @@ html.busy,html.busy *{cursor:var(--cur-wait,progress)!important}
 
 /* dithered bands between sections, and the stepped grain from the brand site */
 .dither{height:72px;image-rendering:pixelated;background-repeat:repeat-x;background-size:12px 72px}
-body::after{content:'';position:fixed;inset:-220px;z-index:80;pointer-events:none;opacity:.1;animation:grain .67s steps(1) infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1.6 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px 220px}
+body::after{content:'';position:fixed;top:-220px;right:-220px;bottom:-220px;left:-220px;z-index:80;pointer-events:none;opacity:.1;animation:grain .67s steps(1) infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1.6 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px 220px}
 @keyframes grain{0%{transform:translate(0,0)}12%{transform:translate(-90px,-140px)}25%{transform:translate(70px,110px)}37%{transform:translate(-160px,60px)}50%{transform:translate(130px,-80px)}62%{transform:translate(-50px,170px)}75%{transform:translate(150px,130px)}87%{transform:translate(-120px,-170px)}}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
+/* motion stops once the hero is mostly scrolled away; weak and data-saving devices get no grain */
+html.away body::after{animation-play-state:paused}
+html.lite body::after{display:none}
 body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.5 var(--font);overflow-x:hidden}
 a{color:inherit}
 button,input{font:inherit;color:inherit}
@@ -67,7 +70,7 @@ button{cursor:pointer}
 .tbar{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 8px;background:linear-gradient(90deg,var(--navy),var(--blue));color:#fff;font:16px/1.4 var(--font);user-select:none}
 .tbar i{width:16px;height:16px;flex:none}
 .tbar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wb{width:21px;height:19px;padding:0;display:grid;place-items:center;background:var(--face);color:#000;border:1px solid;border-color:#fff #000 #000 #fff;box-shadow:inset -1px -1px #808080;font:14px/1 var(--font)}
+.wb{position:relative;width:21px;height:19px;padding:0;display:grid;place-items:center;background:var(--face);color:#000;border:1px solid;border-color:#fff #000 #000 #fff;box-shadow:inset -1px -1px #808080;font:14px/1 var(--font)}
 .btn{background:var(--face);color:#101014;border:2px solid;border-color:#fff #202024 #202024 #fff;box-shadow:inset -1px -1px #84848c;padding:6px 16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
 .btn:active,.btn[aria-pressed=true],.wb:active{border-color:#202024 #fff #fff #202024;box-shadow:inset 1px 1px #84848c}
 .btn[aria-pressed=true]{background:repeating-conic-gradient(#fff 0 25%,var(--face) 0 50%) 0 0/2px 2px;font-weight:700}
@@ -78,9 +81,14 @@ button{cursor:pointer}
 .status span{border:1px solid;border-color:#808088 #fff #fff #808088;padding:2px 8px}
 .status span:first-child{flex:1}
 :focus-visible{outline:2px dotted var(--hot);outline-offset:2px}
+/* bigger hit areas, same look */
+.wb::after{content:'';position:absolute;top:-4px;right:-3px;bottom:-4px;left:-3px}
+@media(pointer:coarse){.wb::after{top:-12px;right:-4px;bottom:-12px;left:-4px}}
+footer p a{padding:5px 0}
+@supports not (aspect-ratio:1/1){.top .brand .mark{height:32px}}
 
 /* header */
-.top{position:fixed;top:10px;left:50%;translate:-50% 0;width:min(1440px,calc(100% - 20px));z-index:30;display:flex;align-items:center;gap:20px;padding:5px 10px;background:linear-gradient(90deg,#000080,#1084d0);border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:4px 4px 0 #0006}
+.top{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:min(1440px,calc(100% - 20px));z-index:30;display:flex;align-items:center;gap:20px;padding:5px 10px;background:linear-gradient(90deg,#000080,#1084d0);border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:4px 4px 0 #0006}
 .top .brand{display:flex;gap:10px;align-items:center;text-decoration:none}
 .top .brand .mark{width:32px;padding:1px}
 .wm{display:flex;align-items:center;gap:6px;--h:18px}
@@ -92,13 +100,14 @@ button{cursor:pointer}
 .btn.hot{background:var(--hot)}
 
 /* hero */
-.hero{background:linear-gradient(#000080 0%,#003a8a 60%,#008080 100%);position:relative;min-height:max(620px,100svh);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:70px 14px 28px}
-.stage{position:absolute;inset:0}
-.wall{--t:74px;--g:12px;position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;flex-direction:column;gap:var(--g);rotate:-7deg}
+.hero{background:linear-gradient(#000080 0%,#003a8a 60%,#008080 100%);position:relative;min-height:620px;min-height:max(620px,100vh);min-height:max(620px,100svh);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:70px 14px 28px}
+.stage{position:absolute;top:0;right:0;bottom:0;left:0}
+.wall{--t:74px;--g:12px;position:absolute;left:50%;top:50%;display:flex;flex-direction:column;gap:var(--g);transform:translate(-50%,-50%) rotate(-7deg)}
+.wall.big canvas{image-rendering:pixelated}
 .lane{position:relative;width:max-content;will-change:transform}
 .lane canvas{display:block;cursor:var(--cur-hand,pointer)}
 .lift{position:absolute;top:0;width:var(--t);pointer-events:none;box-shadow:0 8px 18px #0009}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#00008070,#00005060 50%,#00808050)}
+.shade{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:linear-gradient(#00008070,#00005060 50%,#00808050)}
 .stack{position:relative;z-index:2;width:min(700px,100%);display:grid;gap:12px}
 .find{width:100%}
 .find .inner{padding:clamp(18px,3.4vw,30px) clamp(14px,4vw,40px) 22px;text-align:center}
@@ -120,7 +129,7 @@ button{cursor:pointer}
 .vga{display:grid;grid-template-columns:repeat(16,1fr);height:12px;margin-top:3px;border:2px solid;border-color:#808088 #fff #fff #808088}
 
 /* icon library modal */
-#lib{width:min(1280px,calc(100vw - 24px));height:min(860px,calc(100dvh - 24px));max-width:none;max-height:none}
+#lib{width:min(1280px,calc(100vw - 24px));height:min(860px,calc(100vh - 24px));height:min(860px,calc(100dvh - 24px));max-width:none;max-height:none}
 #libwin{height:100%;max-height:none;box-shadow:inset -1px -1px #84848c,inset 1px 1px #e8e8ea,8px 8px 0 #0008}
 .tools{display:flex;gap:6px;padding:8px 4px;align-items:flex-start}
 .tools input{width:240px;flex:none;padding:3px 10px}
@@ -151,13 +160,15 @@ legend{padding:0 5px;font-size:14px}
 .sw[aria-pressed=true]{outline:2px solid #000;outline-offset:1px}
 .sw.any{display:grid;place-items:center;position:relative;background:#fff;color:#000;cursor:pointer}
 .sw.any input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.used button{width:22px;height:22px;border:1px solid #606068;padding:0}
+.used button{position:relative;width:22px;height:22px;border:1px solid #606068;padding:0}
+.used button::after{content:'';position:absolute;top:-2px;right:-2px;bottom:-2px;left:-2px}
+@supports not (aspect-ratio:1/1){.it .tile{height:52px}}
 .used button[aria-pressed=true]{outline:2px solid var(--hot);outline-offset:1px;box-shadow:0 0 0 4px #000}
 .sizes{align-items:flex-end;gap:12px}
 .acts{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap}
-dialog{border:0;padding:0;background:none;width:min(360px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:visible;color:inherit}
+dialog{border:0;padding:0;background:none;width:min(360px,calc(100vw - 20px));max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow:visible;color:inherit}
 dialog::backdrop{background:#000050b0}
-dialog .win{max-height:calc(100dvh - 20px);display:flex;flex-direction:column}
+dialog .win{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);display:flex;flex-direction:column}
 dialog .body{overflow:auto}
 .zr{position:fixed;z-index:90;border:2px dotted #fff;mix-blend-mode:difference;pointer-events:none}
 
@@ -177,6 +188,23 @@ footer .wm{justify-content:center;--h:clamp(30px,5vw,48px);margin-bottom:24px}
 footer .wm>.px{filter:drop-shadow(3px 3px 0 #0000ff)}
 footer .wm .n95{padding:8px 10px 8px 12px}
 footer p{color:var(--mut);font-size:14px;max-width:640px;margin:0 auto 10px}
+
+/* browsers without <dialog> */
+.nodialog dialog:not([open]){display:none}
+.nodialog dialog[open]{display:block;position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;box-shadow:0 0 0 200vmax #000050b0}
+
+/* very large screens: scale the interface. Zoom goes on each window's contents, not the window, so dragging stays 1:1 */
+@media(min-width:2400px) and (min-height:1200px){:root{--ui:1.35}}
+@media(min-width:3400px) and (min-height:1800px){:root{--ui:1.8}}
+@media(min-width:2400px) and (min-height:1200px){
+  .top{width:min(calc(1440px*var(--ui)),calc(100% - 20px))}
+  .top>*,.stack>.win>*,.helpwin>*,dialog .win>*,footer>*,.shortcut{zoom:var(--ui)}
+  .stack{width:min(calc(700px*var(--ui)),100%);gap:calc(12px*var(--ui))}
+  .hero{padding-top:calc(70px*var(--ui))}
+  .helpwin{top:calc(64px*var(--ui));right:max(10px,calc((100% - 1440px*var(--ui))/2));width:calc(420px*var(--ui))}
+  dialog{width:calc(360px*var(--ui))}
+  #lib{width:min(calc(1280px*var(--ui)),calc(100vw - 24px));height:min(calc(860px*var(--ui)),calc(100vh - 24px))}
+}
 
 @media(max-height:820px){
   .find .inner{padding-top:14px;padding-bottom:14px}
@@ -308,28 +336,54 @@ $('#try').innerHTML=['spotify','bank','game','camera','music'].map(t=>`<button t
 
 /* ---------- the wall ---------- */
 /* One canvas per row instead of hundreds of SVG tiles. Rows are long enough to cover the tilted viewport at both ends of their drift. */
-const wall=$('#wall'), art=new Map();
+const root=document.documentElement, wall=$('#wall'), art=new Map();
+if(!wall.replaceChildren)Element.prototype.replaceChildren=function(...n){this.textContent='';this.append(...n);};
+const huge=matchMedia('(min-width:2400px) and (min-height:1200px)');
+/* data saver, very little memory or two cores: a still wall and no grain (?lite forces it) */
+const lite=/[?&]lite\b/.test(location.search)||navigator.connection?.saveData===true||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2;
+root.classList.toggle('lite',lite);
+const still=calm||lite;
 const shapes=id=>{
   if(!art.has(id)){const b=R.body(id), g=b.match(/translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)/);
     art.set(id,{g:g?g.slice(1).map(Number):[0,0,1],parts:[...b.matchAll(/fill="(#\w+)" d="([^"]+)"/g)].map(([,fill,d])=>[fill,new Path2D(d)])});}
   return art.get(id);
 };
-const wcss=getComputedStyle(wall), tileCss=parseFloat(wcss.getPropertyValue('--t')), gapCss=parseFloat(wcss.getPropertyValue('--g'));
-const K=Math.min(devicePixelRatio||1,1.5), T=Math.round(tileCss*K), STEP=Math.round((tileCss+gapCss)*K); /* device pixels */
-const VW=Math.max(innerWidth,screen.width), VH=Math.max($('#hero').offsetHeight,screen.height);
-const ROWS=Math.ceil((VH*.993+VW*.122)/(STEP/K))+2, PER=Math.ceil((VW*.993+VH*.122)/(STEP/K))+2;
-const span=PER*STEP/K;
-wall.style.width=`${span}px`;
+/* T and STEP are device pixels, K is device pixels per CSS pixel */
+let T,K,STEP,PER,ROWS,span,rows=[],drift=[],built='',away=false;
+function measure(){
+  wall.style.removeProperty('--t'); wall.style.removeProperty('--g');
+  const css=getComputedStyle(wall), dpr=devicePixelRatio||1, big=huge.matches;
+  let tile=parseFloat(css.getPropertyValue('--t')), gap=parseFloat(css.getPropertyValue('--g')), k=Math.min(dpr,1.5);
+  /* very large screens: bigger tiles, painted at 40px and scaled up by a whole number, to keep canvas memory low */
+  if(big){const n=Math.round(3*dpr); tile=40*n/dpr; gap=6*n/dpr; k=dpr/n; wall.style.setProperty('--t',`${tile}px`); wall.style.setProperty('--g',`${gap}px`);}
+  const step=Math.round((tile+gap)*k), vw=Math.max(innerWidth,screen.width), vh=Math.max($('#hero').offsetHeight,screen.height);
+  return {big,k,step,t:Math.round(tile*k),rows:Math.ceil((vh*.993+vw*.122)/(step/k))+2,per:Math.ceil((vw*.993+vh*.122)/(step/k))+2};
+}
+/* (re)builds the rows, only when the screen needs a different grid: rotation, zoom or another monitor */
+function build(intro){
+  const m=measure(), key=[m.rows,m.per,m.t,m.k].join();
+  if(key===built)return;
+  built=key; T=m.t; K=m.k; STEP=m.step; PER=m.per; ROWS=m.rows; span=PER*STEP/K;
+  drift.forEach(a=>a.cancel()); lift.remove();
+  wall.classList.toggle('big',m.big);
+  wall.style.width=`${span}px`;
+  rows=Array.from({length:ROWS},(_,r)=>{
+    const lane=document.createElement('div'), cv=document.createElement('canvas');
+    lane.className='lane'; lane.dataset.r=r; cv.width=2*PER*STEP; cv.height=T; cv.style.width=`${2*span}px`; cv.style.height=`${T/K}px`;
+    lane.append(cv);
+    return {lane,cv,ids:Array.from({length:PER},(_,k)=>R.icons[(r*PER+k)%R.icons.length][0])};
+  });
+  wall.replaceChildren(...rows.map(r=>r.lane));
+  paintAll(intro);
+  /* rows drift in alternating directions (compositor only, no work per frame) */
+  drift=still?[]:rows.map(({lane},r)=>lane.animate([{transform:`translateX(${r%2?-span:0}px)`},{transform:`translateX(${r%2?0:-span}px)`}],
+    {duration:span/(20+(r%3)*5)*1000,iterations:Infinity,iterationStart:(r*.37)%1}));
+  if(away)drift.forEach(a=>a.pause());
+}
 wall.setAttribute('aria-hidden','true');
-const rows=Array.from({length:ROWS},(_,r)=>{
-  const lane=document.createElement('div'), cv=document.createElement('canvas');
-  lane.className='lane'; lane.dataset.r=r; cv.width=2*PER*STEP; cv.height=T; cv.style.width=`${2*span}px`; cv.style.height=`${T/K}px`;
-  lane.append(cv); wall.append(lane);
-  return {lane,cv,ids:Array.from({length:PER},(_,k)=>R.icons[(r*PER+k)%R.icons.length][0])};
-});
 function paint({cv,ids}){
   const g=cv.getContext('2d'), box=getComputedStyle(document.documentElement).getPropertyValue('--box').trim();
-  const b=Math.max(2,Math.round(2*K)), z=Math.max(1,Math.round(T*.8/32)), o=Math.round((T-32*z)/2);
+  const b=Math.max(1,Math.round(2*K)), z=Math.max(1,Math.round(T*.8/32)), o=Math.round((T-32*z)/2);
   g.resetTransform(); g.clearRect(0,0,cv.width,cv.height);
   ids.forEach((id,n)=>{
     const x=n*STEP, a=shapes(id);
@@ -348,11 +402,10 @@ function paintAll(intro){
   const queue=[...rows].sort((a,b)=>Math.abs(rows.indexOf(a)-ROWS/2)-Math.abs(rows.indexOf(b)-ROWS/2));
   let n=0;
   (function next(){
-    queue.splice(0,2).forEach(row=>{paint(row);if(intro&&!calm)gsap.from(row.cv,{opacity:0,x:n++%2?90:-90,duration:.6,ease:'power3.out',clearProps:'opacity,transform'});});
+    queue.splice(0,2).forEach(row=>{paint(row);if(intro&&!still)gsap.from(row.cv,{opacity:0,x:n++%2?90:-90,duration:.6,ease:'power3.out',clearProps:'opacity,transform'});});
     if(queue.length)requestAnimationFrame(next);
   })();
 }
-paintAll(true);
 let repaint=0;
 const recolour=e=>{if(!e.target.closest('[data-box],[data-any]'))return;cancelAnimationFrame(repaint);repaint=requestAnimationFrame(()=>rows.forEach(paint));};
 document.addEventListener('click',recolour); document.addEventListener('input',recolour);
@@ -373,11 +426,20 @@ function raise({lane,n,id}){
 }
 if(matchMedia('(pointer: fine)').matches){
   let held=null; /* the row under the pointer holds still, so the icon clicked is the one that was raised */
-  const hold=lane=>{if(held===lane)return;held?.getAnimations().forEach(x=>x.play());held=lane;lane?.getAnimations().forEach(x=>x.pause());};
+  const hold=lane=>{if(held===lane)return;if(!away)held?.getAnimations().forEach(x=>x.play());held=lane;lane?.getAnimations().forEach(x=>x.pause());};
   wall.addEventListener('pointermove',e=>{const hit=tileAt(e);hold(hit?.lane??null);if(hit)raise(hit);else lift.remove();});
   wall.addEventListener('pointerleave',()=>{hold(null);lift.remove();});
 }
 wall.addEventListener('click',e=>{const hit=tileAt(e);if(hit){cur=hit.id;openDialog(hit.id,raise(hit));}});
+
+build(true);
+let resized;
+addEventListener('resize',()=>{clearTimeout(resized);resized=setTimeout(()=>build(false),250);});
+/* pause the wall and grain once most of the hero is scrolled away */
+if(window.IntersectionObserver)new IntersectionObserver(([e])=>{
+  away=e.intersectionRatio<.39; root.classList.toggle('away',away);
+  drift.forEach(a=>away?a.pause():a.play());
+},{threshold:[0,.4]}).observe($('#hero'));
 
 /* ---------- catalogue ---------- */
 const CATS=[['All icons',''],['System','system apps'],['Social','messaging'],['Streaming','streaming'],['Games','game'],['Money','bank'],['Travel','travel'],['Shopping','shop'],['Productivity','productivity'],['Win95 classics','windows 95']];
@@ -440,7 +502,7 @@ function zoomRects(from,to,done){
   gsap.fromTo(rects,{left:from.left,top:from.top,width:from.width,height:from.height},
     {left:to.left,top:to.top,width:to.width,height:to.height,duration:.28,stagger:.045,ease:'power2.in',onComplete:()=>{rects.forEach(r=>r.remove());done?.();}});
 }
-const centred=(maxW,maxH,pad)=>{const width=Math.min(maxW,innerWidth-pad),height=Math.min(maxH,innerHeight-pad);return{left:(innerWidth-width)/2,top:(innerHeight-height)/2,width,height};};
+const centred=(maxW,maxH,pad)=>{const ui=parseFloat(getComputedStyle(root).getPropertyValue('--ui'))||1;const width=Math.min(maxW*ui,innerWidth-pad),height=Math.min(maxH*ui,innerHeight-pad);return{left:(innerWidth-width)/2,top:(innerHeight-height)/2,width,height};};
 const dlg=$('#dlg');
 function openDialog(id,source){
   const i=R.icons.find(x=>x[0]===id);
@@ -526,9 +588,7 @@ if(matchMedia('(pointer: fine)').matches){
 
 /* ---------- motion ---------- */
 if(!calm){
-  /* rows drift in alternating directions (compositor only, no work per frame); scrolling speeds them up */
-  const drift=rows.map(({lane},r)=>lane.animate([{transform:`translateX(${r%2?-span:0}px)`},{transform:`translateX(${r%2?0:-span}px)`}],
-    {duration:span/(20+(r%3)*5)*1000,iterations:Infinity,iterationStart:(r*.37)%1}));
+  /* scrolling speeds the rows up */
   const rate={v:1}; let lastY=scrollY;
   addEventListener('scroll',()=>{const d=Math.abs(scrollY-lastY);lastY=scrollY;
     gsap.fromTo(rate,{v:1+Math.min(6,d/12)},{v:1,duration:.9,overwrite:true,onUpdate:()=>drift.forEach(a=>a.updatePlaybackRate(rate.v))});
@@ -551,6 +611,14 @@ if(!calm){
 }
 if(calm)gsap.set('#find',{autoAlpha:1});
 ScrollTrigger.refresh();
+
+/* browsers without <dialog> (Safari before 15.4, old WebViews) */
+if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal){
+  root.classList.add('nodialog');
+  $$('dialog').forEach(d=>{Object.defineProperty(d,'open',{configurable:true,get:()=>d.hasAttribute('open')});
+    d.showModal=()=>d.setAttribute('open','');d.close=()=>d.removeAttribute('open');});
+  addEventListener('keydown',e=>{if(e.key==='Escape')$$('dialog[open]').pop()?.close();});
+}
 
 /* #icons and #faq open the matching window */
 function fromHash(){
